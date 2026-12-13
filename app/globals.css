@@ -1,0 +1,29 @@
+/* Lokasi file: app/globals.css */
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #1E3A8A;
+  --color-navy-dark: #152C6B;
+  --color-gold: #F59E0B;
+  --color-gold-hover: #D97706;
+  --font-heading: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-onest), sans-serif;
+}
+
+/* Utilitas khusus untuk animasi Flip Card 3D (Program & Harga) */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
