@@ -11,6 +11,7 @@ import {
   Clock,
   MessageCircle,
   ShieldCheck,
+  Info,
 } from "lucide-react";
 import { supabase, isSupabaseConfigured } from "../lib/supabaseClient";
 import { siteConfig } from "../data/siteConfig";
@@ -20,19 +21,13 @@ interface FreeTrialModalProps {
   onClose: () => void;
 }
 
-type JenjangType =
-  | "PAUD/TK (Calistung)"
-  | "SD"
-  | "SMP"
-  | "SMA/SMK"
-  | "Gap Year / Alumni";
+type JenjangType = "PAUD/TK (Calistung)" | "SD" | "SMP" | "SMA/SMK";
 
 const JENJANG_OPTIONS: JenjangType[] = [
   "PAUD/TK (Calistung)",
   "SD",
   "SMP",
   "SMA/SMK",
-  "Gap Year / Alumni",
 ];
 
 const DAYS_OPTIONS = [
@@ -73,21 +68,7 @@ const SUBJECTS_BY_JENJANG: Record<JenjangType, string[]> = {
     "Bahasa Indonesia",
     "Bahasa Inggris",
     "Saintek",
-    "Soshum (Persiapan UTBK/SNBT)",
-  ],
-  "Gap Year / Alumni": [
-    "Matematika",
-    "Fisika",
-    "Kimia",
-    "Biologi",
-    "Ekonomi",
-    "Geografi",
-    "Sosiologi",
-    "Sejarah",
-    "Bahasa Indonesia",
-    "Bahasa Inggris",
-    "Saintek",
-    "Soshum (Persiapan UTBK/SNBT)",
+    "Soshum",
   ],
 };
 
@@ -98,18 +79,11 @@ function getGradesByJenjang(jenjang: JenjangType): number[] {
   return [];
 }
 
-function getAvailablePrograms(jenjang: JenjangType, grade: number | null): string[] {
-  if (jenjang === "PAUD/TK (Calistung)") return ["Calistung"];
-  if (jenjang === "Gap Year / Alumni") return ["Lentera Kampus (Persiapan Kuliah)"];
-
-  const programs: string[] = ["Reguler"];
-  if (grade && [5, 6, 8, 9, 11, 12].includes(grade)) {
-    programs.push("Intensif TKA");
-  }
-  if (grade && [11, 12].includes(grade)) {
-    programs.push("Lentera Kampus (Persiapan Kuliah)");
-  }
-  return programs;
+function getPrivateProgramLabel(jenjang: JenjangType): string {
+  if (jenjang === "PAUD/TK (Calistung)") return "Privat Calistung";
+  if (jenjang === "SD") return "Privat Reguler SD";
+  if (jenjang === "SMP") return "Privat Reguler SMP";
+  return "Privat Reguler SMA/SMK";
 }
 
 export default function FreeTrialModal({
@@ -130,12 +104,11 @@ export default function FreeTrialModal({
   const [parentWhatsapp, setParentWhatsapp] = useState("");
   const [parentExpectation, setParentExpectation] = useState("");
 
-  // 3. Program & Metode Belajar
+  // 3. Metode Belajar & Mata Pelajaran
   const [classType, setClassType] = useState<
-    "Online (GMeet / Zoom)" | "Visit (Area Yogyakarta & sekitarnya)"
-  >("Visit (Area Yogyakarta & sekitarnya)");
+    "Online (GMeet / Zoom)" | "Visit (Area DIY)"
+  >("Visit (Area DIY)");
   const [visitAddress, setVisitAddress] = useState("");
-  const [selectedProgram, setSelectedProgram] = useState("Reguler");
   const [sessionPackage, setSessionPackage] = useState(PACKAGE_OPTIONS[0]);
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
 
@@ -151,10 +124,6 @@ export default function FreeTrialModal({
   const [errorMessage, setErrorMessage] = useState("");
 
   const gradeOptions = useMemo(() => getGradesByJenjang(jenjang), [jenjang]);
-  const availablePrograms = useMemo(
-    () => getAvailablePrograms(jenjang, grade),
-    [jenjang, grade]
-  );
   const subjectOptions = useMemo(
     () => SUBJECTS_BY_JENJANG[jenjang],
     [jenjang]
@@ -165,20 +134,8 @@ export default function FreeTrialModal({
   const handleJenjangChange = (newJenjang: JenjangType) => {
     setJenjang(newJenjang);
     const grades = getGradesByJenjang(newJenjang);
-    const nextGrade = grades.length > 0 ? grades[0] : null;
-    setGrade(nextGrade);
-
-    const nextPrograms = getAvailablePrograms(newJenjang, nextGrade);
-    setSelectedProgram(nextPrograms[0]);
+    setGrade(grades.length > 0 ? grades[0] : null);
     setSelectedSubjects([]);
-  };
-
-  const handleGradeChange = (newGrade: number) => {
-    setGrade(newGrade);
-    const nextPrograms = getAvailablePrograms(jenjang, newGrade);
-    if (!nextPrograms.includes(selectedProgram)) {
-      setSelectedProgram(nextPrograms[0]);
-    }
   };
 
   const toggleSubject = (subject: string) => {
@@ -188,6 +145,9 @@ export default function FreeTrialModal({
         : [...prev, subject]
     );
   };
+
+  const isExamGrade = grade !== null && [6, 9, 12].includes(grade);
+  const autoProgramLabel = getPrivateProgramLabel(jenjang);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -210,7 +170,7 @@ export default function FreeTrialModal({
     try {
       if (!isSupabaseConfigured || !supabase) {
         throw new Error(
-          "Database Supabase belum dihubungkan. Kita akan menghubungkannya di langkah berikutnya!"
+          "Database Supabase belum dihubungkan. Silakan hubungi Admin melalui WhatsApp."
         );
       }
 
@@ -226,11 +186,8 @@ export default function FreeTrialModal({
         parent_whatsapp: parentWhatsapp,
         parent_expectation: parentExpectation,
         class_type: classType,
-        visit_address:
-          classType === "Visit (Area Yogyakarta & sekitarnya)"
-            ? visitAddress
-            : null,
-        selected_program: selectedProgram,
+        visit_address: classType === "Visit (Area DIY)" ? visitAddress : null,
+        selected_program: autoProgramLabel,
         session_package: sessionPackage,
         selected_subjects: selectedSubjects,
         trial_day: trialDay,
@@ -261,8 +218,9 @@ export default function FreeTrialModal({
     onClose();
   };
 
+  const gradeText = grade ? ` Kelas ${grade}` : "";
   const waConfirmMessage = encodeURIComponent(
-    `Halo Admin Lentera Bimbel, saya ${parentName} (Orang Tua/Wali dari ${studentName}) baru saja mendaftar Free Trial program ${selectedProgram} (${classType}) untuk hari ${trialDay}. Mohon bantuannya untuk konfirmasi jadwal ya.`
+    `Halo Admin Lentera Bimbel, saya ${parentName} (Orang Tua/Wali dari ${studentName}) baru saja mendaftar Free Trial Les Privat jenjang ${jenjang}${gradeText} (${classType}) untuk hari ${trialDay}. Mohon bantuannya untuk konfirmasi jadwal ya.`
   );
   const waConfirmUrl = `${siteConfig.contact.whatsappLink}?text=${waConfirmMessage}`;
 
@@ -277,7 +235,7 @@ export default function FreeTrialModal({
             </div>
             <div>
               <h3 className="font-heading font-bold text-lg leading-tight">
-                Pendaftaran Free Trial Lentera Bimbel
+                Pendaftaran Free Trial Les Privat
               </h3>
               <p className="text-xs text-slate-300">
                 Coba belajar gratis 1x bersama tentor sebelum memilih paket
@@ -393,7 +351,7 @@ export default function FreeTrialModal({
                     </select>
                   </div>
 
-                  {/* Kelas Dinamis: Hanya muncul untuk SD, SMP, SMA/SMK */}
+                  {/* Kelas Dinamis: Muncul untuk SD, SMP, SMA/SMK */}
                   {gradeOptions.length > 0 && (
                     <div>
                       <label className="block text-xs font-bold text-navy mb-1.5">
@@ -401,9 +359,7 @@ export default function FreeTrialModal({
                       </label>
                       <select
                         value={grade ?? gradeOptions[0]}
-                        onChange={(e) =>
-                          handleGradeChange(Number(e.target.value))
-                        }
+                        onChange={(e) => setGrade(Number(e.target.value))}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-navy"
                       >
                         {gradeOptions.map((g) => (
@@ -416,6 +372,21 @@ export default function FreeTrialModal({
                   )}
                 </div>
 
+                {/* Info Otomatis untuk Kelas Akhir (6, 9, 12) */}
+                {isExamGrade && (
+                  <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#EEF4FF] border border-navy/15 text-xs text-navy leading-relaxed">
+                    <Info className="w-4 h-4 text-navy shrink-0 mt-0.5" />
+                    <p>
+                      Untuk siswa <strong>Kelas {grade}</strong>, sesi les
+                      privat sudah otomatis mencakup pendampingan persiapan{" "}
+                      <strong>
+                        {grade === 12 ? "TKA & UTBK/SNBT" : "TKA"}
+                      </strong>{" "}
+                      sesuai kebutuhan siswa.
+                    </p>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-navy mb-1.5">
@@ -426,11 +397,7 @@ export default function FreeTrialModal({
                       required
                       value={schoolName}
                       onChange={(e) => setSchoolName(e.target.value)}
-                      placeholder={
-                        jenjang === "Gap Year / Alumni"
-                          ? "Asal SMA/SMK sebelumnya"
-                          : "Nama sekolah saat ini"
-                      }
+                      placeholder="Nama sekolah saat ini"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-navy"
                     />
                   </div>
@@ -512,10 +479,10 @@ export default function FreeTrialModal({
                 </div>
               </div>
 
-              {/* 3. PILIHAN PROGRAM & METODE BELAJAR */}
+              {/* 3. METODE BELAJAR & MATA PELAJARAN */}
               <div className="space-y-4 pt-2">
                 <p className="text-xs font-bold text-navy uppercase tracking-wider border-b border-slate-100 pb-2">
-                  3. Pilihan Program &amp; Metode Belajar
+                  3. Metode Belajar &amp; Mata Pelajaran
                 </p>
 
                 <div>
@@ -524,10 +491,7 @@ export default function FreeTrialModal({
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {(
-                      [
-                        "Visit (Area Yogyakarta & sekitarnya)",
-                        "Online (GMeet / Zoom)",
-                      ] as const
+                      ["Visit (Area DIY)", "Online (GMeet / Zoom)"] as const
                     ).map((type) => (
                       <button
                         type="button"
@@ -545,57 +509,38 @@ export default function FreeTrialModal({
                   </div>
                 </div>
 
-                {/* Logika Otomatis: Alamat wajib muncul jika pilih Visit */}
-                {classType === "Visit (Area Yogyakarta & sekitarnya)" && (
+                {/* Alamat wajib muncul jika pilih Visit */}
+                {classType === "Visit (Area DIY)" && (
                   <div className="p-4 rounded-xl bg-[#F8FAFF] border border-navy/15">
                     <label className="block text-xs font-bold text-navy mb-1.5">
-                      Alamat Lengkap &amp; Kecamatan (Area Jogja) *
+                      Alamat Lengkap &amp; Kecamatan (Area DIY) *
                     </label>
                     <textarea
                       rows={2}
                       required
                       value={visitAddress}
                       onChange={(e) => setVisitAddress(e.target.value)}
-                      placeholder="Contoh: Jl. Kaliurang KM 7, Kec. Depok, Sleman, Yogyakarta"
+                      placeholder="Contoh: Jl. Kaliurang KM 7, Kec. Depok, Sleman, DIY"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-navy resize-none"
                     />
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-navy mb-1.5">
-                      Pilihan Program *
-                    </label>
-                    <select
-                      value={selectedProgram}
-                      onChange={(e) => setSelectedProgram(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-navy"
-                    >
-                      {availablePrograms.map((prog) => (
-                        <option key={prog} value={prog}>
-                          {prog}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-navy mb-1.5">
-                      Rencana Paket Sesi *
-                    </label>
-                    <select
-                      value={sessionPackage}
-                      onChange={(e) => setSessionPackage(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-navy"
-                    >
-                      {PACKAGE_OPTIONS.map((pkg) => (
-                        <option key={pkg} value={pkg}>
-                          {pkg}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                <div>
+                  <label className="block text-xs font-bold text-navy mb-1.5">
+                    Rencana Paket Sesi (Setelah Free Trial) *
+                  </label>
+                  <select
+                    value={sessionPackage}
+                    onChange={(e) => setSessionPackage(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-navy"
+                  >
+                    {PACKAGE_OPTIONS.map((pkg) => (
+                      <option key={pkg} value={pkg}>
+                        {pkg}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Mata Pelajaran Dinamis */}
@@ -716,7 +661,7 @@ export default function FreeTrialModal({
                 </label>
               </div>
 
-              {/* Tombol Kirim (Hanya aktif jika Syarat & Ketentuan dicentang) */}
+              {/* Tombol Kirim */}
               <button
                 type="submit"
                 disabled={isSubmitting || !agreedTerms}
@@ -730,7 +675,7 @@ export default function FreeTrialModal({
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    <span>Kirim Pendaftaran</span>
+                    <span>Kirim Pendaftaran Free Trial</span>
                   </>
                 )}
               </button>

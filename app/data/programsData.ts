@@ -1,164 +1,133 @@
 // Lokasi file: app/data/programsData.ts
-// Ganti placeholder [Harga ...] kapan saja sesuai daftar harga resmi Lentera Bimbel
 
 export type LearningMethod = "visit" | "online";
 export type TkaLevel = "SD" | "SMP" | "SMA";
 
-export interface PackagePrice {
-  name: "Reguler" | "Intensif" | "Fokus";
+export interface PricingTier {
+  name: string;
   sessions: string;
   validity: string;
+  visitOriginalPrice?: string;
   visitPrice: string;
+  onlineOriginalPrice?: string;
   onlinePrice: string;
 }
 
 export interface ProgramItem {
   id: string;
-  name: string;
   badge: string;
+  name: string;
   description: string;
   facilities: string[];
-  hasLevelSelector?: boolean; // Khusus Intensif TKA (SD, SMP, SMA)
-  pricing?: PackagePrice[];
-  pricingByLevel?: Record<TkaLevel, PackagePrice[]>;
+  pricing: PricingTier[];
 }
 
-const createPlaceholderPricing = (prefix: string): PackagePrice[] => [
-  {
-    name: "Reguler",
-    sessions: "4 Sesi",
-    validity: "Maks. 30 Hari",
-    visitPrice: `[Harga Visit 4 Sesi - ${prefix}]`,
-    onlinePrice: `[Harga Online 4 Sesi - ${prefix}]`,
-  },
-  {
-    name: "Intensif",
-    sessions: "8 Sesi",
-    validity: "Maks. 45 Hari",
-    visitPrice: `[Harga Visit 8 Sesi - ${prefix}]`,
-    onlinePrice: `[Harga Online 8 Sesi - ${prefix}]`,
-  },
-  {
-    name: "Fokus",
-    sessions: "12 Sesi",
-    validity: "Maks. 45 Hari",
-    visitPrice: `[Harga Visit 12 Sesi - ${prefix}]`,
-    onlinePrice: `[Harga Online 12 Sesi - ${prefix}]`,
-  },
-];
+function formatRupiah(amount: number): string {
+  return `Rp ${Math.round(amount)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+}
+
+function buildPricing(
+  visitPerSession: number,
+  onlinePerSession: number,
+  durationMinutes = 90
+): PricingTier[] {
+  const visit4 = visitPerSession * 4;
+  const online4 = onlinePerSession * 4;
+
+  const visit8Normal = visitPerSession * 8;
+  const online8Normal = onlinePerSession * 8;
+
+  const visit12Normal = visitPerSession * 12;
+  const online12Normal = onlinePerSession * 12;
+
+  return [
+    {
+      name: "Paket 4 Sesi",
+      sessions: `4 Sesi @${durationMinutes} menit`,
+      validity: "Maks. 30 hari",
+      visitOriginalPrice: "",
+      visitPrice: formatRupiah(visit4),
+      onlineOriginalPrice: "",
+      onlinePrice: formatRupiah(online4),
+    },
+    {
+      name: "Paket 8 Sesi",
+      sessions: `8 Sesi @${durationMinutes} menit`,
+      validity: "Maks. 45 hari",
+      visitOriginalPrice: formatRupiah(visit8Normal),
+      visitPrice: formatRupiah(visit8Normal * 0.9),
+      onlineOriginalPrice: formatRupiah(online8Normal),
+      onlinePrice: formatRupiah(online8Normal * 0.9),
+    },
+    {
+      name: "Paket 12 Sesi",
+      sessions: `12 Sesi @${durationMinutes} menit`,
+      validity: "Maks. 45 hari",
+      visitOriginalPrice: formatRupiah(visit12Normal),
+      visitPrice: formatRupiah(visit12Normal * 0.8),
+      onlineOriginalPrice: formatRupiah(online12Normal),
+      onlinePrice: formatRupiah(online12Normal * 0.8),
+    },
+  ];
+}
 
 export const programsData: ProgramItem[] = [
   {
     id: "calistung",
-    name: "Calistung",
     badge: "PAUD / TK",
+    name: "Calistung",
     description:
-      "Program Calistung ditujukan bagi anak yang sedang mengembangkan kemampuan membaca, menulis, dan berhitung. Pembelajaran dilakukan secara bertahap dengan pendekatan yang ramah, menggunakan contoh sederhana, permainan edukatif, dan latihan yang disesuaikan dengan kemampuan anak.",
+      "Pendampingan membaca, menulis, dan berhitung dasar dengan pendekatan ramah anak, sabar, dan menyenangkan tanpa tekanan.",
     facilities: [
-      "Pendampingan belajar sesuai kemampuan awal anak",
-      "Media dan latihan belajar sesuai materi",
-      "Evaluasi perkembangan kemampuan dasar",
-      "Laporan perkembangan berkala untuk orang tua",
-      "Konsultasi PR gratis sesuai ketentuan layanan",
-      "Free trial satu kali di awal",
+      "Media belajar visual & aktivitas interaktif",
+      "Modul latihan bertahap sesuai usia anak",
+      "Laporan perkembangan belajar ke orang tua",
+      "Jadwal fleksibel menyesuaikan ritme anak",
     ],
-    pricing: createPlaceholderPricing("Calistung"),
+    pricing: buildPricing(80000, 70000, 60),
   },
   {
-    id: "sd",
-    name: "SD",
-    badge: "Kelas 1–6 SD",
+    id: "reguler-sd",
+    badge: "Kelas 1 – 6 SD",
+    name: "Reguler SD",
     description:
-      "Program SD membantu siswa memahami materi pembelajaran sekolah, memperkuat kemampuan dasar, serta membangun kebiasaan belajar yang baik. Tutor membantu siswa memahami materi yang belum dikuasai melalui penjelasan sederhana, contoh sehari-hari, dan latihan soal bertahap.",
+      "Pendampingan pelajaran sekolah harian dan penguatan konsep dasar. Khusus siswa Kelas 6 SD, materi sudah termasuk persiapan TKA.",
     facilities: [
-      "Pembelajaran sesuai jenjang dan kebutuhan siswa",
-      "Pendampingan materi sekolah dan PR",
-      "Latihan soal sesuai materi, UTS, dan UAS",
-      "Evaluasi pemahaman",
-      "Laporan perkembangan berkala untuk orang tua",
-      "Konsultasi PR gratis sesuai ketentuan layanan",
-      "Bank soal sesuai hak akses",
-      "Free trial satu kali di awal",
+      "Sudah termasuk persiapan TKA (khusus Kelas 6)",
+      "Gratis Tanya PR Malam (19.00–22.00 WIB)",
+      "Ringkasan materi praktis & bank soal SD",
+      "Laporan perkembangan belajar per sesi",
     ],
-    pricing: createPlaceholderPricing("SD"),
+    pricing: buildPricing(80000, 70000, 90),
   },
   {
-    id: "smp",
-    name: "SMP",
-    badge: "Kelas 7–9 SMP",
+    id: "reguler-smp",
+    badge: "Kelas 7 – 9 SMP",
+    name: "Reguler SMP",
     description:
-      "Program SMP membantu siswa memahami materi yang semakin kompleks, bukan hanya menghafal rumus atau mengerjakan soal berdasarkan contoh. Pembelajaran menekankan penguasaan konsep, kemampuan berpikir logis, dan latihan soal secara bertahap.",
+      "Pendalaman konsep Matematika, IPA, IPS, dan Bahasa tanpa sekadar menghafal rumus. Khusus Kelas 9 SMP, sudah termasuk persiapan TKA.",
     facilities: [
-      "Pemetaan kebutuhan belajar",
-      "Pembelajaran sesuai tingkat kemampuan siswa",
-      "Latihan soal, persiapan UTS/UAS, dan pembahasan",
-      "Evaluasi hasil belajar",
-      "Laporan perkembangan berkala untuk orang tua",
-      "Konsultasi PR gratis sesuai ketentuan layanan",
-      "Bank soal sesuai hak akses",
-      "Free trial satu kali di awal",
+      "Sudah termasuk persiapan TKA (khusus Kelas 9)",
+      "Gratis Tanya PR Malam (19.00–22.00 WIB)",
+      "Modul latihan soal & pembahasan per bab",
+      "Laporan evaluasi berkala untuk orang tua",
     ],
-    pricing: createPlaceholderPricing("SMP"),
+    pricing: buildPricing(100000, 90000, 90),
   },
   {
-    id: "sma",
-    name: "SMA",
-    badge: "Kelas 10–12 SMA",
+    id: "reguler-sma",
+    badge: "Kelas 10 – 12 SMA/SMK",
+    name: "Reguler SMA",
     description:
-      "Program SMA memberikan pendampingan akademik sesuai kebutuhan siswa, baik untuk memperkuat pemahaman materi sekolah, mengatasi kesulitan pada mata pelajaran tertentu, maupun mempersiapkan evaluasi akademik. Pembelajaran dapat difokuskan pada materi yang belum dipahami, latihan soal, serta pengembangan kemampuan belajar mandiri.",
+      "Pendampingan mata pelajaran Saintek maupun Soshum secara terarah. Khusus Kelas 12, sudah termasuk pendampingan persiapan TKA & UTBK/SNBT.",
     facilities: [
-      "Pemetaan kebutuhan belajar",
-      "Pendampingan materi sesuai kebutuhan",
-      "Latihan soal, persiapan UTS/UAS, dan pembahasan",
-      "Evaluasi pemahaman",
-      "Laporan perkembangan berkala untuk orang tua",
-      "Konsultasi PR gratis sesuai ketentuan layanan",
-      "Bank soal sesuai hak akses",
-      "Free trial satu kali di awal",
+      "Sudah termasuk persiapan TKA & UTBK/SNBT (Kelas 12)",
+      "Gratis Tanya PR Malam (19.00–22.00 WIB)",
+      "Ringkasan konsep inti & bank soal SMA",
+      "Laporan perkembangan belajar terukur",
     ],
-    pricing: createPlaceholderPricing("SMA"),
-  },
-  {
-    id: "intensif-tka",
-    name: "Intensif TKA",
-    badge: "Pilihan: SD, SMP, SMA",
-    description:
-      "Program TKA SD, SMP, SMA dirancang untuk membantu siswa mempersiapkan diri menghadapi Tes Kemampuan Akademik melalui penguatan konsep, latihan soal, pembahasan, dan evaluasi berkala. Siswa tidak hanya berlatih menjawab soal, tetapi juga diajak memahami konsep, mengenali pola pertanyaan, dan mengembangkan strategi pengerjaan.",
-    facilities: [
-      "Pemetaan kemampuan awal",
-      "Materi dan latihan persiapan TKA",
-      "Bank soal sesuai program",
-      "Pembahasan soal",
-      "Tryout",
-      "Evaluasi hasil latihan dan tryout",
-      "Laporan perkembangan berkala untuk orang tua",
-      "Konsultasi PR gratis sesuai ketentuan layanan",
-      "Free trial satu kali di awal",
-    ],
-    hasLevelSelector: true,
-    pricingByLevel: {
-      SD: createPlaceholderPricing("TKA SD"),
-      SMP: createPlaceholderPricing("TKA SMP"),
-      SMA: createPlaceholderPricing("TKA SMA"),
-    },
-  },
-  {
-    id: "lentera-kampus",
-    name: "Lentera Kampus",
-    badge: "Kelas Akhir & Gap Year",
-    description:
-      "Lentera Kampus merupakan program pendampingan bagi siswa yang sedang mempersiapkan seleksi masuk perguruan tinggi. Program ini terbuka bagi siswa kelas akhir SMA/SMK maupun peserta gap year. Pembelajaran berfokus pada pemetaan kemampuan, penguatan materi, latihan soal, pembahasan strategi, serta evaluasi untuk membantu peserta mempersiapkan diri menghadapi proses seleksi.",
-    facilities: [
-      "Pemetaan kemampuan awal",
-      "Materi dan latihan persiapan seleksi perguruan tinggi",
-      "Bank soal sesuai program",
-      "Pembahasan soal",
-      "Tryout",
-      "Evaluasi hasil latihan dan tryout",
-      "Laporan perkembangan berkala untuk orang tua",
-      "Konsultasi PR gratis sesuai ketentuan layanan",
-      "Free trial satu kali di awal",
-    ],
-    pricing: createPlaceholderPricing("Lentera Kampus"),
+    pricing: buildPricing(120000, 110000, 90),
   },
 ];

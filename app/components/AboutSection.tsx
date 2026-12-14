@@ -1,5 +1,5 @@
 // Lokasi file: app/components/AboutSection.tsx
-import { Target, Compass } from "lucide-react";
+import { Target, Compass, CheckCircle2 } from "lucide-react";
 
 const missions = [
   "Mendampingi siswa memahami materi secara bertahap sesuai jenjang dan kemampuan masing-masing.",
@@ -33,12 +33,26 @@ export default function AboutSection() {
             <div className="w-16 h-1.5 rounded-full bg-gold" />
 
             <p className="text-base text-slate-600 leading-relaxed pt-1">
-              Kami percaya setiap anak memiliki ritme belajarnya sendiri. Di
-              Lentera Bimbel, fokus kami bukan sekadar mengejar angka atau
-              menghafal rumus untuk ujian esok hari, melainkan membangun
-              pemahaman konsep yang utuh agar siswa merasa tenang dan percaya
-              diri saat belajar mandiri.
+              Kami percaya setiap anak memiliki ritme belajarnya sendiri. Melalui
+              pendampingan privat{" "}
+              <strong className="font-semibold text-navy">
+                Home Visit seluruh DIY maupun Kelas Online
+              </strong>
+              , fokus kami bukan sekadar mengejar angka atau menghafal rumus,
+              melainkan membangun pemahaman konsep yang utuh agar siswa tenang
+              dan percaya diri saat belajar mandiri.
             </p>
+
+            <div className="pt-2 space-y-2.5 text-sm text-slate-700">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
+                <span>Pendekatan 1-on-1 sesuai karakter belajar siswa</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
+                <span>Melayani seluruh DIY (Jogja, Sleman, Bantul, Kulon Progo, Gunungkidul)</span>
+              </div>
+            </div>
           </div>
 
           {/* Kolom Kanan: Kartu Visi & Daftar Misi */}

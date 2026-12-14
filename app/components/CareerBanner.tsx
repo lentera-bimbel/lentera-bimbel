@@ -27,7 +27,7 @@ export default function CareerBanner({ onOpenCareer }: CareerBannerProps) {
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
                 Kami membuka kesempatan bagi mahasiswa maupun lulusan terbaik
                 yang ramah, sabar, dan peduli pada perkembangan belajar siswa
-                (Visit Yogyakarta maupun Online).
+                (Home Visit seluruh DIY maupun Online).
               </p>
             </div>
 

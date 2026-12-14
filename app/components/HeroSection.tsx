@@ -1,21 +1,52 @@
+"use client";
+
 // Lokasi file: app/components/HeroSection.tsx
+import { useState } from "react";
 import {
   ArrowRight,
   Sparkles,
-  Image as ImageIcon,
   MapPin,
   Clock,
+  Home,
+  Award,
+  FileCheck2,
+  MessageSquareText,
+  Image as ImageIcon,
 } from "lucide-react";
 
 export default function HeroSection() {
+  const [imgError, setImgError] = useState(false);
+
+  const heroHighlights = [
+    {
+      icon: Home,
+      title: "Home Visit DIY",
+      desc: "Tentor datang ke rumah",
+    },
+    {
+      icon: Award,
+      title: "Tentor Terpilih",
+      desc: "Ramah & berpengalaman",
+    },
+    {
+      icon: FileCheck2,
+      title: "Laporan Belajar",
+      desc: "Evaluasi rutin ke wali",
+    },
+    {
+      icon: MessageSquareText,
+      title: "Tanya PR Malam",
+      desc: "Pendampingan via WA",
+    },
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFF] to-[#FFFBEB]/60 pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-navy/5">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#EEF4FF] via-[#F8FAFF] to-white pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-navy/10">
       {/* Elemen Pendukung: Pola titik halus & pendaran gradien Navy-Gold */}
       <div
-        className="absolute inset-0 opacity-[0.35] pointer-events-none"
+        className="absolute inset-0 opacity-[0.25] pointer-events-none"
         style={{
-          backgroundImage:
-            "radial-gradient(#1E3A8A 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(#1E3A8A 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
@@ -24,86 +55,121 @@ export default function HeroSection() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Kolom Kiri: Copywriting Utama */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Kolom Kiri: Copywriting Utama & 4 Keunggulan */}
+          <div className="lg:col-span-6 space-y-6">
             {/* Label Kecil */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-navy/15 text-navy text-sm font-semibold shadow-xs">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-navy/15 text-navy text-xs sm:text-sm font-semibold shadow-xs">
               <Sparkles className="w-4 h-4 text-gold" />
-              <span>Bimbel Ramah dan Berprestasi</span>
+              <span>Bimbel Privat Home Visit DIY &amp; Online</span>
             </div>
 
             {/* Headline */}
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-bold text-navy leading-[1.15] tracking-tight">
-              Belajar Memahami, Bertumbuh dengan{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10">Percaya Diri.</span>
-                <span className="absolute bottom-1.5 left-0 w-full h-3 bg-gold/30 -z-0 rounded-full" />
-              </span>
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[50px] font-bold text-navy leading-[1.15] tracking-tight">
+              Belajar Memahami,{" "}
+              <span className="text-gold">Bertumbuh</span> dengan Percaya Diri.
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Pendampingan belajar yang membantu siswa memahami pelajaran,
-              mengembangkan kemampuan, dan mempersiapkan langkah akademik
-              berikutnya.
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              Pendampingan belajar privat dengan sistem{" "}
+              <strong className="font-semibold text-navy">
+                Home Visit (guru datang ke rumah)
+              </strong>{" "}
+              untuk seluruh area DIY maupun{" "}
+              <strong className="font-semibold text-navy">
+                Kelas Online Interaktif
+              </strong>{" "}
+              se-Indonesia.
             </p>
 
             {/* Tombol Aksi */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
               <a
                 href="#program"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-hover text-white font-semibold text-base shadow-md shadow-gold/20 transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy hover:bg-navy/90 text-white font-semibold text-base shadow-md shadow-navy/20 transition-all hover:-translate-y-0.5"
               >
-                <span>Lihat Program & Harga</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Lihat Program &amp; Harga</span>
+                <ArrowRight className="w-4 h-4 text-gold" />
               </a>
               <a
                 href="#tentang"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white border-2 border-navy text-navy hover:bg-navy hover:text-white font-semibold text-base transition-colors"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white border border-navy/20 text-navy hover:border-navy hover:bg-[#EEF4FF]/60 font-semibold text-base transition-colors"
               >
                 Kenali Lentera Bimbel
               </a>
             </div>
+
+            {/* Strip 4 Ikon Keunggulan */}
+            <div className="grid grid-cols-2 gap-4 pt-6 border-t border-navy/10">
+              {heroHighlights.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <div key={item.title} className="flex items-start gap-2.5">
+                    <div className="w-9 h-9 rounded-lg bg-white border border-navy/10 text-navy flex items-center justify-center shrink-0 shadow-xs">
+                      <IconComponent className="w-4 h-4 text-gold" />
+                    </div>
+                    <div>
+                      <p className="font-heading font-bold text-xs sm:text-sm text-navy leading-tight">
+                        {item.title}
+                      </p>
+                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Kolom Kanan: Visual Pendukung + Kartu Aksen Mengambang */}
-          <div className="lg:col-span-5 relative">
+          {/* Kolom Kanan: Foto Utama Rasio 16:9 + Kartu Info Mengambang */}
+          <div className="lg:col-span-6 relative">
             {/* Aksen bingkai dekoratif di belakang gambar */}
-            <div className="absolute -inset-3 bg-gradient-to-tr from-navy/10 via-transparent to-gold/20 rounded-[2rem] -rotate-2 pointer-events-none" />
+            <div className="absolute -inset-3 bg-gradient-to-tr from-navy/15 via-transparent to-gold/25 rounded-[2rem] -rotate-2 pointer-events-none" />
 
-            <div className="relative aspect-[4/3] w-full rounded-3xl bg-white border-2 border-dashed border-navy/20 flex flex-col items-center justify-center p-8 text-center shadow-lg shadow-navy/5">
-              <div className="w-16 h-16 rounded-2xl bg-[#EEF4FF] flex items-center justify-center mb-4">
-                <ImageIcon className="w-8 h-8 text-navy" />
-              </div>
-              <p className="font-heading font-semibold text-navy text-base">
-                [Ilustrasi Siswa / Foto Kegiatan Belajar yang Hangat]
-              </p>
-              <p className="text-xs text-slate-500 mt-2 max-w-xs">
-                Nanti tinggal taruh file foto/ilustrasi di folder{" "}
-                <code className="bg-slate-100 px-1.5 py-0.5 rounded text-navy">
-                  public/images/
-                </code>{" "}
-                dan tampilkan di sini.
-              </p>
+            <div className="relative aspect-video w-full rounded-3xl overflow-hidden bg-white border-4 border-white shadow-xl shadow-navy/10">
+              {!imgError ? (
+                <img
+                  src="/images/hero-lentera.jpeg"
+                  alt="Siswa Lentera Bimbel jenjang TK, SD, SMP, dan SMA"
+                  onError={() => setImgError(true)}
+                  className="w-full h-full object-cover object-center"
+                />
+              ) : (
+                <div className="w-full h-full bg-[#F8FAFF] border-2 border-dashed border-navy/20 rounded-2xl flex flex-col items-center justify-center p-6 text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-[#EEF4FF] flex items-center justify-center mb-3">
+                    <ImageIcon className="w-7 h-7 text-navy" />
+                  </div>
+                  <p className="font-heading font-semibold text-navy text-sm">
+                    Foto Utama Belum Ditemukan
+                  </p>
+                  <p className="text-xs text-slate-500 mt-1.5 max-w-xs leading-relaxed">
+                    Pastikan file foto sudah disimpan di{" "}
+                    <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-navy">
+                      public/images/hero-lentera.jpg
+                    </code>
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Elemen Pendukung 1: Info Metode (Kiri Bawah) */}
-            <div className="hidden sm:flex items-center gap-2.5 absolute -bottom-5 -left-4 bg-white px-4 py-3 rounded-2xl shadow-lg shadow-navy/10 border border-slate-100">
+            <div className="hidden sm:flex items-center gap-2.5 absolute -bottom-6 -left-3 bg-white px-4 py-3 rounded-2xl shadow-lg shadow-navy/10 border border-slate-100">
               <div className="w-9 h-9 rounded-xl bg-navy/10 text-navy flex items-center justify-center">
                 <MapPin className="w-4 h-4" />
               </div>
               <div className="text-left">
                 <p className="text-xs font-bold text-navy leading-tight">
-                  Visit Jogja & Online
+                  Home Visit Seluruh DIY
                 </p>
                 <p className="text-[11px] text-slate-500">
-                  Seluruh Indonesia
+                  &amp; Online Se-Indonesia
                 </p>
               </div>
             </div>
 
             {/* Elemen Pendukung 2: Info Tanya PR (Kanan Atas) */}
-            <div className="hidden sm:flex items-center gap-2.5 absolute -top-4 -right-3 bg-navy text-white px-4 py-2.5 rounded-2xl shadow-lg shadow-navy/20">
+            <div className="hidden sm:flex items-center gap-2.5 absolute -top-5 -right-2 bg-navy text-white px-4 py-2.5 rounded-2xl shadow-lg shadow-navy/20">
               <Clock className="w-4 h-4 text-gold" />
               <span className="text-xs font-semibold">
                 Tanya PR 19.00–22.00 WIB

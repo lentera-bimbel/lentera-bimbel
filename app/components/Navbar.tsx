@@ -19,16 +19,28 @@ const navLinks = [
 
 export default function Navbar({ onOpenFreeTrial }: NavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Kiri: Logo Lentera Bimbel */}
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-navy flex items-center justify-center text-gold shadow-sm group-hover:bg-navy-dark transition-colors">
-              <BookOpen className="w-5 h-5" />
-            </div>
+          <a href="#" className="flex items-center gap-3 group">
+            {siteConfig.logoPath && !logoError ? (
+              <div className="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                <img
+                  src={siteConfig.logoPath}
+                  alt={`Logo ${siteConfig.brandName}`}
+                  onError={() => setLogoError(true)}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            ) : (
+              <div className="w-10 h-10 rounded-xl bg-navy flex items-center justify-center text-gold shadow-sm group-hover:bg-navy-dark transition-colors shrink-0">
+                <BookOpen className="w-5 h-5" />
+              </div>
+            )}
             <div className="flex flex-col">
               <span className="font-heading font-bold text-xl text-navy leading-tight">
                 {siteConfig.brandName}

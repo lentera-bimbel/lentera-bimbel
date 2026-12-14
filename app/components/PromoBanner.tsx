@@ -5,7 +5,11 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { siteConfig } from "../data/siteConfig";
 
-export default function PromoBanner() {
+interface PromoBannerProps {
+  onOpenSpecialClass?: () => void;
+}
+
+export default function PromoBanner({ onOpenSpecialClass }: PromoBannerProps) {
   const promos = siteConfig.promos;
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -17,7 +21,7 @@ export default function PromoBanner() {
     return () => clearInterval(timer);
   }, [promos.length]);
 
-  // Aturan Blueprint: Jika tidak ada promo aktif, bagian ini otomatis disembunyikan
+  // Jika tidak ada promo aktif, bagian ini otomatis disembunyikan
   if (!promos || promos.length === 0) {
     return null;
   }
@@ -33,22 +37,49 @@ export default function PromoBanner() {
   return (
     <section className="w-full bg-slate-50 border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-        {/* Rasio ramping 3:1 sesuai Blueprint */}
+        {/* Rasio ramping 3:1 */}
         <div className="relative w-full aspect-[3/1] overflow-hidden rounded-2xl bg-navy/5">
-          {promos.map((promo, index) => (
-            <div
-              key={promo.id}
-              className={`absolute inset-0 transition-opacity duration-500 ${
-                index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-              }`}
-            >
-              <img
-                src={promo.imageUrl}
-                alt={promo.alt}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
+          {promos.map((promo, index) => {
+            const isExternalLink =
+              promo.link && promo.link.startsWith("http");
+
+            return (
+              <div
+                key={promo.id}
+                className={`absolute inset-0 transition-opacity duration-500 ${
+                  index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+                }`}
+              >
+                {isExternalLink ? (
+                  <a
+                    href={promo.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full h-full"
+                  >
+                    <img
+                      src={promo.imageUrl}
+                      alt={promo.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onOpenSpecialClass}
+                    aria-label={promo.alt}
+                    className="block w-full h-full cursor-pointer"
+                  >
+                    <img
+                      src={promo.imageUrl}
+                      alt={promo.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                )}
+              </div>
+            );
+          })}
 
           {promos.length > 1 && (
             <>

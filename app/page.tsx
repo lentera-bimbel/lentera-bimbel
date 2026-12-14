@@ -13,31 +13,40 @@ import FaqSection from "./components/FaqSection";
 import CareerBanner from "./components/CareerBanner";
 import Footer from "./components/Footer";
 import FreeTrialModal from "./components/FreeTrialModal";
+import SpecialClassModal from "./components/SpecialClassModal";
 import CareerModal from "./components/CareerModal";
 
 export default function Home() {
   const [isFreeTrialOpen, setIsFreeTrialOpen] = useState(false);
+  const [isSpecialClassOpen, setIsSpecialClassOpen] = useState(false);
   const [isCareerOpen, setIsCareerOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar onOpenFreeTrial={() => setIsFreeTrialOpen(true)} />
       <main className="flex-1">
-        <PromoBanner />
+        <PromoBanner onOpenSpecialClass={() => setIsSpecialClassOpen(true)} />
         <HeroSection />
         <AboutSection />
         <FacilitiesSection />
-        <ProgramsSection onOpenFreeTrial={() => setIsFreeTrialOpen(true)} />
+        <ProgramsSection
+          onOpenFreeTrial={() => setIsFreeTrialOpen(true)}
+          onOpenSpecialClass={() => setIsSpecialClassOpen(true)}
+        />
         <TestimonialsSection />
         <FaqSection />
         <CareerBanner onOpenCareer={() => setIsCareerOpen(true)} />
       </main>
       <Footer />
 
-      {/* 2 Pop-up Form Interaktif */}
+      {/* 3 Pop-up Form Interaktif */}
       <FreeTrialModal
         isOpen={isFreeTrialOpen}
         onClose={() => setIsFreeTrialOpen(false)}
+      />
+      <SpecialClassModal
+        isOpen={isSpecialClassOpen}
+        onClose={() => setIsSpecialClassOpen(false)}
       />
       <CareerModal
         isOpen={isCareerOpen}
