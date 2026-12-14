@@ -1,28 +1,29 @@
 // Lokasi file: app/data/siteConfig.ts
-// Ganti nilai di dalam tanda kutip [...] kapan saja sesuai data asli Lentera Bimbel
+// Ganti nilai di dalam tanda kutip kapan saja sesuai data asli Lentera Bimbel
 
 export const siteConfig = {
   brandName: "Lentera Bimbel",
   tagline: "Bimbel Ramah dan Berprestasi",
   logoPath: "/images/logo-lentera.png", // Taruh file logo di folder public/images/
   contact: {
-    address: "[Alamat Lengkap]",
-    email: "[Email Resmi]",
-    whatsappDisplay: "[Nomor WhatsApp]",
-    whatsappLink: "https://wa.me/6280000000000", // Ganti dengan [Link WhatsApp Admin]
+    address:
+      "Jl. Tegalsari Sidomulyo, Tegalsari, Kel. Trimulyo, Kec. Sleman, Kabupaten Sleman, Daerah Istimewa Yogyakarta",
+    email: "lenterabimbel20@gmail.com",
+    whatsappDisplay: "0851-8133-3714",
+    whatsappLink: "https://wa.me/6285181333714",
   },
   socialMedia: {
     instagram: {
-      handle: "[@username_ig]",
-      url: "https://instagram.com/",
+      handle: "@lenterabimbel.jogja",
+      url: "https://www.instagram.com/lenterabimbel.jogja",
     },
     threads: {
-      handle: "[@username_threads]",
-      url: "https://threads.net/",
+      handle: "@lenterabimbel.jogja",
+      url: "https://www.threads.net/@lenterabimbel.jogja",
     },
     tiktok: {
-      handle: "[@username_tiktok]",
-      url: "https://tiktok.com/",
+      handle: "@lenterabimbel.jogja",
+      url: "https://www.tiktok.com/@lenterabimbel.jogja",
     },
   },
   // Aturan Blueprint: Jika array promos kosong [], Banner Promo otomatis disembunyikan

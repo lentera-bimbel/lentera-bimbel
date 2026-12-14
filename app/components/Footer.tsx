@@ -2,16 +2,19 @@
 import {
   BookOpen,
   MapPin,
+  Home,
   Mail,
   MessageCircle,
   Camera,
   AtSign,
   Share2,
+  ExternalLink,
 } from "lucide-react";
 import { siteConfig } from "../data/siteConfig";
 
 export default function Footer() {
   const currentYear = 2026;
+  const officeMapsUrl = "https://maps.app.goo.gl/1PvtZ3YJqUHASXGD7";
 
   return (
     <footer className="bg-navy-dark text-slate-200 pt-16 pb-8 border-t border-white/10">
@@ -33,9 +36,9 @@ export default function Footer() {
               </div>
             </a>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              Pendampingan belajar yang ramah, terukur, dan transparan untuk
-              membantu siswa memahami pelajaran serta bertumbuh dengan percaya
-              diri.
+              Pendampingan belajar privat yang ramah, terukur, dan transparan
+              dengan sistem Home Visit (guru datang ke rumah) untuk seluruh area
+              DIY serta kelas Online se-Indonesia.
             </p>
           </div>
 
@@ -73,19 +76,51 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Kolom 3: Kontak (Otomatis dari siteConfig.ts) */}
+          {/* Kolom 3: Kontak & Area Layanan */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="font-heading font-bold text-white text-sm uppercase tracking-wider">
               Hubungi Kami
             </h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-3.5 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold shrink-0 mt-1" />
-                <span>{siteConfig.contact.address}</span>
+                <div className="space-y-1">
+                  <span className="block text-xs font-semibold text-white">
+                    Kantor Sekretariat:
+                  </span>
+                  <span className="block text-slate-300 leading-relaxed">
+                    {siteConfig.contact.address}
+                  </span>
+                  <a
+                    href={officeMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-gold hover:underline pt-0.5"
+                  >
+                    <span>Lihat di Google Maps</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Home className="w-4 h-4 text-gold shrink-0 mt-1" />
+                <div className="space-y-0.5">
+                  <span className="block text-xs font-semibold text-white">
+                    Layanan Offline (Home Visit):
+                  </span>
+                  <span className="block text-slate-300 leading-relaxed">
+                    Tentor datang ke rumah siswa — Area seluruh DIY.
+                  </span>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold shrink-0" />
-                <span>{siteConfig.contact.email}</span>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="hover:text-gold transition-colors break-all"
+                >
+                  {siteConfig.contact.email}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <MessageCircle className="w-4 h-4 text-gold shrink-0" />
@@ -149,7 +184,7 @@ export default function Footer() {
           <p>
             &copy; {currentYear} {siteConfig.brandName}. Hak Cipta Dilindungi.
           </p>
-          <p>Yogyakarta &amp; Online Seluruh Indonesia</p>
+          <p>Home Visit Seluruh DIY &amp; Online Seluruh Indonesia</p>
         </div>
       </div>
     </footer>
