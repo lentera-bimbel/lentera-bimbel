@@ -1,7 +1,7 @@
 // Lokasi file: app/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import Navbar from "./components/Navbar";
 import PromoBanner from "./components/PromoBanner";
 import HeroSection from "./components/HeroSection";
@@ -15,15 +15,31 @@ import Footer from "./components/Footer";
 import FreeTrialModal from "./components/FreeTrialModal";
 import SpecialClassModal from "./components/SpecialClassModal";
 import CareerModal from "./components/CareerModal";
+import LoginModal, { LoginModalMode } from "./components/LoginModal";
 
 export default function Home() {
   const [isFreeTrialOpen, setIsFreeTrialOpen] = useState(false);
   const [isSpecialClassOpen, setIsSpecialClassOpen] = useState(false);
   const [isCareerOpen, setIsCareerOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [loginMode, setLoginMode] = useState<LoginModalMode>("login");
+
+  const handleOpenLogin = () => {
+    setLoginMode("login");
+    setIsLoginOpen(true);
+  };
+
+  const handleOpenWithMode = useCallback((mode: LoginModalMode) => {
+    setLoginMode(mode);
+    setIsLoginOpen(true);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <Navbar onOpenFreeTrial={() => setIsFreeTrialOpen(true)} />
+      <Navbar
+        onOpenFreeTrial={() => setIsFreeTrialOpen(true)}
+        onOpenLogin={handleOpenLogin}
+      />
       <main className="flex-1">
         <PromoBanner onOpenSpecialClass={() => setIsSpecialClassOpen(true)} />
         <HeroSection />
@@ -39,7 +55,7 @@ export default function Home() {
       </main>
       <Footer />
 
-      {/* 3 Pop-up Form Interaktif */}
+      {/* Pop-up Form & Autentikasi */}
       <FreeTrialModal
         isOpen={isFreeTrialOpen}
         onClose={() => setIsFreeTrialOpen(false)}
@@ -51,6 +67,12 @@ export default function Home() {
       <CareerModal
         isOpen={isCareerOpen}
         onClose={() => setIsCareerOpen(false)}
+      />
+      <LoginModal
+        isOpen={isLoginOpen}
+        initialMode={loginMode}
+        onClose={() => setIsLoginOpen(false)}
+        onOpenWithMode={handleOpenWithMode}
       />
     </div>
   );
